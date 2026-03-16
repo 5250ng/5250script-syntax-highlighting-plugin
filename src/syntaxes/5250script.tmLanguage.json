@@ -1,0 +1,77 @@
+{
+    "scopeName": "source.5250script",
+    "fileTypes": ["5250script"],
+    "patterns": [
+        {
+            "name": "comment.line.5250script",
+            "match": "#.*$"
+        },
+        {
+            "name": "variable.other.5250script",
+            "match": "\\$[A-Za-z_][A-Za-z0-9_]*"
+        },
+        {
+            "name": "string.quoted.double.5250script",
+            "begin": "\"",
+            "end": "\"",
+            "patterns": [
+                {
+                    "name": "constant.character.escape.5250script",
+                    "match": "\\\\."
+                },
+                {
+                    "name": "variable.other.interpolated.5250script",
+                    "match": "\\$[A-Za-z_][A-Za-z0-9_]*"
+                }
+            ]
+        },
+        {
+            "name": "entity.name.function.5250script",
+            "match": "(?<=\\bDEF\\s)[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()"
+        },
+        {
+            "name": "entity.name.function.call.5250script",
+            "match": "(?<=\\bCALL\\s)[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()"
+        },
+        {
+            "name": "entity.name.function.call.5250script",
+            "match": "^\\s*[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()"
+        },
+        {
+            "name": "keyword.control.5250script",
+            "match": "\\b(IF|ELSE|ENDIF|WHILE|ENDWHILE|REPEAT|ENDREPEAT|DEF|ENDDEF|CALL|RETURN|LABEL|GOTO|ON|THEN)\\b"
+        },
+        {
+            "name": "keyword.other.command.5250script",
+            "match": "\\b(TYPE|PRESS|MOVE|EXPECT|EXTRACT|WAIT|SET|INC|DEC|ADD|ABORT|LOG|PAUSE|GLOBAL)\\b"
+        },
+        {
+            "name": "constant.language.aid-key.5250script",
+            "match": "\\b(ENTER|F1|F2|F3|F4|F5|F6|F7|F8|F9|F10|F11|F12|F13|F14|F15|F16|F17|F18|F19|F20|F21|F22|F23|F24|PAGEUP|PAGEDOWN|ATTN|SYSREQ|HELP|CLEAR|PRINT)\\b"
+        },
+        {
+            "name": "constant.language.local-key.5250script",
+            "match": "\\b(TAB|BACKTAB|BACKSPACE|DELETE|INSERT|HOME|END|ESC|FIELDPLUS|FIELDMINUS|FIELDEXIT|DUP|ERASEINPUT|ERASEFIELD|ERASEEOF)\\b"
+        },
+        {
+            "name": "constant.language.char-key.5250script",
+            "match": "\\b(KEY_[A-Z]|KEY_[0-9]|KEY_SPACE|KEY_PERIOD|KEY_COMMA|KEY_SEMICOLON|KEY_COLON|KEY_SLASH|KEY_BACKSLASH|KEY_MINUS|KEY_PLUS|KEY_EQUAL|KEY_UNDERSCORE|KEY_QUOTE|KEY_DOUBLEQUOTE|KEY_EXCLAIM|KEY_QUESTION|KEY_AT|KEY_HASH|KEY_DOLLAR|KEY_PERCENT|KEY_CARET|KEY_AMPERSAND|KEY_ASTERISK|KEY_PIPE|KEY_TILDE|KEY_BACKQUOTE|KEY_PAREN_LEFT|KEY_PAREN_RIGHT|KEY_BRACKET_LEFT|KEY_BRACKET_RIGHT|KEY_BRACE_LEFT|KEY_BRACE_RIGHT|KEY_LESS|KEY_GREATER)\\b"
+        },
+        {
+            "name": "support.type.subkeyword.5250script",
+            "match": "\\b(TEXT|AT|ROW|COL|LINE|CURSOR|KEYBOARD|UNLOCKED|ERRORLOCKED|FIELD|CONTAINS|MESSAGEWAITING|NOT|LENGTH|FROM|ERROR|TIMEOUT|INPUTFIELD|NEXT|PREVIOUS|UP|DOWN|LEFT|RIGHT|DELAY|JITTER|EXPECT_TIMEOUT)\\b"
+        },
+        {
+            "name": "keyword.operator.comparison.5250script",
+            "match": "(==|!=|<=|>=|<|>)"
+        },
+        {
+            "name": "constant.numeric.5250script",
+            "match": "\\b-?[0-9]+\\b"
+        },
+        {
+            "name": "punctuation.definition.group.5250script",
+            "match": "[(),]"
+        }
+    ]
+}

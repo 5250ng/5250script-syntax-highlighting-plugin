@@ -1,0 +1,223 @@
+{
+    "name": "5250script",
+    "displayName": "5250script",
+    "description": "Syntax highlighting and linting for 5250script DSL",
+    "version": "1.0.0",
+    "publisher": "5250ng",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/5250ng/5250script-syntax-highlighting-plugin"
+    },
+    "engines": {
+        "vscode": "^1.99.0"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "main": "./out/extension.js",
+    "activationEvents": [
+        "onLanguage:5250script",
+        "onStartupFinished"
+    ],
+    "contributes": {
+        "languages": [
+            {
+                "id": "5250script",
+                "aliases": [
+                    "5250script"
+                ],
+                "extensions": [
+                    ".5250script"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "5250script",
+                "scopeName": "source.5250script",
+                "path": "./src/syntaxes/5250script.tmLanguage.json"
+            }
+        ],
+        "commands": [
+            {
+                "command": "5250script.formatFile",
+                "title": "Format file"
+            }
+        ],
+        "menus": {
+            "explorer/context": [
+                {
+                    "when": "resourceExtname == .5250script",
+                    "command": "5250script.formatFile",
+                    "group": "7_modification"
+                }
+            ],
+            "editor/context": [
+                {
+                    "when": "resourceExtname == .5250script",
+                    "command": "5250script.formatFile",
+                    "group": "1_modification"
+                }
+            ]
+        },
+        "configurationDefaults": {
+            "editor.tokenColorCustomizations": {
+                "textMateRules": [
+                    {
+                        "scope": "keyword.other.command.5250script",
+                        "settings": { "foreground": "#4CAF50" }
+                    },
+                    {
+                        "scope": "keyword.control.5250script",
+                        "settings": { "foreground": "#FF9800" }
+                    },
+                    {
+                        "scope": "constant.language.aid-key.5250script",
+                        "settings": { "foreground": "#F44336" }
+                    },
+                    {
+                        "scope": "constant.language.local-key.5250script",
+                        "settings": { "foreground": "#E91E63" }
+                    },
+                    {
+                        "scope": "constant.language.char-key.5250script",
+                        "settings": { "foreground": "#9C27B0" }
+                    },
+                    {
+                        "scope": [
+                            "variable.other.5250script",
+                            "variable.other.interpolated.5250script"
+                        ],
+                        "settings": { "foreground": "#F44336" }
+                    },
+                    {
+                        "scope": "support.type.subkeyword.5250script",
+                        "settings": { "foreground": "#00BCD4" }
+                    },
+                    {
+                        "scope": "keyword.operator.comparison.5250script",
+                        "settings": { "foreground": "#607D8B" }
+                    },
+                    {
+                        "scope": [
+                            "entity.name.function.5250script",
+                            "entity.name.function.call.5250script"
+                        ],
+                        "settings": { "foreground": "#DCDCAA" }
+                    }
+                ]
+            }
+        },
+        "colors": [
+            {
+                "id": "5250script.command",
+                "description": "Color for command keywords (TYPE, PRESS, MOVE, EXPECT, EXTRACT, WAIT, SET, etc.)",
+                "defaults": {
+                    "dark": "#4CAF50",
+                    "light": "#2E7D32",
+                    "highContrast": "#4CAF50"
+                }
+            },
+            {
+                "id": "5250script.control",
+                "description": "Color for control flow keywords (IF, ELSE, ENDIF, WHILE, ENDWHILE, REPEAT, ENDREPEAT, etc.)",
+                "defaults": {
+                    "dark": "#FF9800",
+                    "light": "#F57C00",
+                    "highContrast": "#FF9800"
+                }
+            },
+            {
+                "id": "5250script.key.aid",
+                "description": "Color for AID keys (ENTER, F1-F24, PAGEUP, PAGEDOWN, etc.)",
+                "defaults": {
+                    "dark": "#F44336",
+                    "light": "#C62828",
+                    "highContrast": "#F44336"
+                }
+            },
+            {
+                "id": "5250script.key.local",
+                "description": "Color for local keys (TAB, BACKTAB, BACKSPACE, DELETE, etc.)",
+                "defaults": {
+                    "dark": "#E91E63",
+                    "light": "#C2185B",
+                    "highContrast": "#E91E63"
+                }
+            },
+            {
+                "id": "5250script.key.char",
+                "description": "Color for character key constants (KEY_A, KEY_0, KEY_SPACE, etc.)",
+                "defaults": {
+                    "dark": "#9C27B0",
+                    "light": "#7B1FA2",
+                    "highContrast": "#9C27B0"
+                }
+            },
+            {
+                "id": "5250script.variable",
+                "description": "Color for variables ($USERNAME, $CURSOR_ROW, etc.)",
+                "defaults": {
+                    "dark": "#F44336",
+                    "light": "#C62828",
+                    "highContrast": "#F44336"
+                }
+            },
+            {
+                "id": "5250script.subkeyword",
+                "description": "Color for sub-keywords (TEXT, AT, ROW, CURSOR, KEYBOARD, FIELD, etc.)",
+                "defaults": {
+                    "dark": "#00BCD4",
+                    "light": "#0097A7",
+                    "highContrast": "#00BCD4"
+                }
+            },
+            {
+                "id": "5250script.operator",
+                "description": "Color for comparison operators (==, !=, <, >, <=, >=, CONTAINS)",
+                "defaults": {
+                    "dark": "#607D8B",
+                    "light": "#455A64",
+                    "highContrast": "#607D8B"
+                }
+            },
+            {
+                "id": "5250script.function",
+                "description": "Color for function names (DEF, CALL, bare calls)",
+                "defaults": {
+                    "dark": "#DCDCAA",
+                    "light": "#795E26",
+                    "highContrast": "#DCDCAA"
+                }
+            },
+            {
+                "id": "5250script.global",
+                "description": "Color for GLOBAL settings keyword",
+                "defaults": {
+                    "dark": "#795548",
+                    "light": "#5D4037",
+                    "highContrast": "#795548"
+                }
+            }
+        ]
+    },
+    "scripts": {
+        "compile": "tsc -p ./",
+        "package": "vsce package",
+        "lint": "eslint src --ext .ts"
+    },
+    "dependencies": {
+        "chevrotain": "^11.0.0"
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.34.0",
+        "@types/node": "^24.3.1",
+        "@types/vscode": "^1.99.0",
+        "@typescript-eslint/eslint-plugin": "^8.42.0",
+        "@typescript-eslint/parser": "^8.42.0",
+        "@vscode/vsce": "^2.15.0",
+        "eslint": "^9.0.0",
+        "typescript": "^5.0.0"
+    }
+}

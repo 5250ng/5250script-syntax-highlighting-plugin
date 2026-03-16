@@ -1,0 +1,42 @@
+name: Build and Release
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  build:
+    name: Build Release Assets
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Compile TypeScript
+        run: npm run compile
+
+      - name: Package VSIX Extension
+        run: npx @vscode/vsce package
+
+      - name: Prepare Release Assets
+        if: ${{ success() }}
+        run: |
+          mkdir -p ./release/
+          cp ./*.vsix ./release/
+
+      - name: Upload the Release binaries
+        uses: svenstaro/upload-release-action@v2
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          tag: ${{ github.ref }}
+          file: ./release/*.vsix
+          file_glob: true
