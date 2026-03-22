@@ -33,7 +33,7 @@ const ALL_KEYS = [...AID_KEYS, ...LOCAL_KEYS, ...KEY_CHARS];
 
 const TOP_LEVEL_COMMANDS = [
   "TYPE", "PRESS", "MOVE", "EXPECT", "EXTRACT", "WAIT", "SET", "INC", "DEC",
-  "ADD", "ABORT", "LOG", "PAUSE", "GLOBAL", "IF", "ELSE", "ENDIF", "WHILE",
+  "ADD", "ABORT", "LOG", "PAUSE", "GLOBAL", "INPUT", "IF", "ELSE", "ENDIF", "WHILE",
   "ENDWHILE", "REPEAT", "ENDREPEAT", "DEF", "ENDDEF", "CALL", "RETURN",
   "LABEL", "GOTO", "ON",
 ];

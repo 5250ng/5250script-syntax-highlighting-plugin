@@ -15,6 +15,7 @@ export const ABORT = createToken({ name: "ABORT", pattern: /ABORT/ });
 export const LOG = createToken({ name: "LOG", pattern: /LOG/ });
 export const PAUSE = createToken({ name: "PAUSE", pattern: /PAUSE/ });
 export const GLOBAL = createToken({ name: "GLOBAL", pattern: /GLOBAL/ });
+export const INPUT = createToken({ name: "INPUT", pattern: /INPUT/ });
 
 // Control flow
 export const IF = createToken({ name: "IF", pattern: /IF/ });
@@ -61,6 +62,7 @@ export const DELAY = createToken({ name: "DELAY", pattern: /DELAY/ });
 export const JITTER = createToken({ name: "JITTER", pattern: /JITTER/ });
 export const EXPECT_TIMEOUT = createToken({ name: "EXPECT_TIMEOUT", pattern: /EXPECT_TIMEOUT/ });
 export const THEN = createToken({ name: "THEN", pattern: /THEN/ });
+export const ISSET = createToken({ name: "ISSET", pattern: /ISSET/ });
 
 // AID keys
 export const ENTER = createToken({ name: "ENTER", pattern: /ENTER/ });
@@ -147,6 +149,7 @@ export const allTokens = [
   ERASEFIELD,
   ERASEEOF,
   INPUTFIELD,
+  ISSET,
   FIELDPLUS,
   FIELDMINUS,
   FIELDEXIT,
@@ -168,6 +171,7 @@ export const allTokens = [
   CLEAR_KEY,
   CURSOR,
   GLOBAL,
+  INPUT,
   EXPECT,
   REPEAT,
   RETURN,

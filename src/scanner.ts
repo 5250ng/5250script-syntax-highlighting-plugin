@@ -85,7 +85,7 @@ export function scanDocument(document: vscode.TextDocument): DocumentSymbols {
 
     // CALL name(args) or bare name(args)
     const callMatch = trimmed.match(/^(?:CALL\s+)?([A-Za-z_]\w*)\s*\(([^)]*)\)/i);
-    if (callMatch && !/^(IF|WHILE|DEF|SET|EXTRACT|EXPECT|MOVE|TYPE|PRESS|WAIT|INC|DEC|ADD|ABORT|LOG|PAUSE|GLOBAL|LABEL|GOTO|ON|REPEAT|RETURN|ELSE|ENDIF|ENDWHILE|ENDREPEAT|ENDDEF)$/i.test(callMatch[1])) {
+    if (callMatch && !/^(IF|WHILE|DEF|SET|EXTRACT|EXPECT|MOVE|TYPE|PRESS|WAIT|INC|DEC|ADD|ABORT|LOG|PAUSE|GLOBAL|INPUT|LABEL|GOTO|ON|REPEAT|RETURN|ELSE|ENDIF|ENDWHILE|ENDREPEAT|ENDDEF)$/i.test(callMatch[1])) {
       const argStr = callMatch[2].trim();
       let argCount = 0;
       if (argStr) {
