@@ -4,8 +4,8 @@ import {
   ABORT, LOG, PAUSE, GLOBAL, IF, ELSE, ENDIF, WHILE, ENDWHILE, REPEAT,
   ENDREPEAT, DEF, ENDDEF, CALL, RETURN, LABEL, GOTO, ON, TEXT, AT, ROW, COL,
   LINE, CURSOR, KEYBOARD, UNLOCKED, ERRORLOCKED, FIELD, CONTAINS, MESSAGEWAITING,
-  NOT, LENGTH, FROM, ERROR, TIMEOUT, INPUTFIELD, NEXT, PREVIOUS, UP, DOWN, LEFT,
-  RIGHT, DELAY, JITTER, EXPECT_TIMEOUT, THEN, ENTER, PAGEUP, PAGEDOWN, ATTN, SYSREQ,
+  NOT, AND, OR, LENGTH, FROM, ERROR, TIMEOUT, INPUTFIELD, NEXT, PREVIOUS, UP, DOWN, LEFT,
+  RIGHT, DELAY, JITTER, EXPECT_TIMEOUT, ISSET, THEN, ENTER, PAGEUP, PAGEDOWN, ATTN, SYSREQ,
   HELP, CLEAR_KEY, PRINT, FKEY, TAB, BACKTAB, BACKSPACE, DELETE_KEY, INSERT,
   HOME, END, ESC, FIELDPLUS, FIELDMINUS, FIELDEXIT, DUP, ERASEINPUT, ERASEFIELD,
   ERASEEOF, KEY_CHAR, OP_LE, OP_GE, OP_EQ, OP_NE, OP_LT, OP_GT, STRING,
@@ -401,11 +401,48 @@ class ScriptParser extends CstParser {
     this.CONSUME(STRING);
   });
 
-  // Condition: expr op expr
+  // Condition: OR level (lowest precedence)
   public condition = this.RULE("condition", () => {
-    this.SUBRULE(this.valueExpr);
-    this.SUBRULE(this.compOp);
-    this.SUBRULE2(this.valueExpr);
+    this.SUBRULE(this.conditionAnd);
+    this.MANY(() => {
+      this.CONSUME(OR);
+      this.SUBRULE2(this.conditionAnd);
+    });
+  });
+
+  // AND level (higher precedence than OR)
+  public conditionAnd = this.RULE("conditionAnd", () => {
+    this.SUBRULE(this.conditionAtom);
+    this.MANY(() => {
+      this.CONSUME(AND);
+      this.SUBRULE2(this.conditionAtom);
+    });
+  });
+
+  // Atom: NOT prefix, ISSET(...), parenthesized group, or leaf comparison
+  public conditionAtom = this.RULE("conditionAtom", () => {
+    this.OPTION(() => this.CONSUME(NOT));
+    this.OR([
+      // ISSET($var)
+      { ALT: () => {
+        this.CONSUME(ISSET);
+        this.CONSUME(LPAREN);
+        this.CONSUME(VARIABLE);
+        this.CONSUME(RPAREN);
+      }},
+      // Parenthesized group
+      { ALT: () => {
+        this.CONSUME2(LPAREN);
+        this.SUBRULE(this.condition);
+        this.CONSUME2(RPAREN);
+      }},
+      // Leaf comparison: expr op expr
+      { ALT: () => {
+        this.SUBRULE(this.valueExpr);
+        this.SUBRULE(this.compOp);
+        this.SUBRULE2(this.valueExpr);
+      }}
+    ]);
   });
 
   public compOp = this.RULE("compOp", () => {

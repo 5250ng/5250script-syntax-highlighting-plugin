@@ -47,6 +47,8 @@ export const FIELD = createToken({ name: "FIELD", pattern: /FIELD/ });
 export const CONTAINS = createToken({ name: "CONTAINS", pattern: /CONTAINS/ });
 export const MESSAGEWAITING = createToken({ name: "MESSAGEWAITING", pattern: /MESSAGEWAITING/ });
 export const NOT = createToken({ name: "NOT", pattern: /NOT/ });
+export const AND = createToken({ name: "AND", pattern: /AND/ });
+export const OR = createToken({ name: "OR", pattern: /OR/ });
 export const LENGTH = createToken({ name: "LENGTH", pattern: /LENGTH/ });
 export const FROM = createToken({ name: "FROM", pattern: /FROM/ });
 export const ERROR = createToken({ name: "ERROR", pattern: /ERROR/ });
@@ -213,6 +215,7 @@ export const allTokens = [
   LOG,
   DEF,
   NOT,
+  AND,
   TAB,
   DUP,
   ESC,
@@ -223,6 +226,7 @@ export const allTokens = [
   UP,
   IF,
   ON,
+  OR,
   LENGTH,
   // Values
   STRING,

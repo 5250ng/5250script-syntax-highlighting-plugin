@@ -59,7 +59,7 @@
         },
         {
             "name": "keyword.operator.logical.5250script",
-            "match": "\\bNOT\\b"
+            "match": "\\b(NOT|AND|OR)\\b"
         },
         {
             "name": "support.type.subkeyword.5250script",

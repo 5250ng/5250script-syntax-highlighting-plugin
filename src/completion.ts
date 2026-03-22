@@ -169,6 +169,31 @@ export class ScriptCompletionProvider implements vscode.CompletionItemProvider {
       return getFunctionCompletions(document);
     }
 
+    // IF / WHILE condition completions
+    if (cmd === "IF" || cmd === "WHILE") {
+      const afterCmd = tokens.slice(1).map(t => t.toUpperCase());
+      if (afterCmd.length === 0) {
+        return makeItems(["NOT", "ISSET"], vscode.CompletionItemKind.Keyword);
+      }
+      const last = afterCmd[afterCmd.length - 1];
+      // After a comparison value, suggest logical operators
+      if (last.startsWith("\"") || last.startsWith("$") || /^-?\d+$/.test(last)) {
+        const items = makeItems(["AND", "OR"], vscode.CompletionItemKind.Keyword);
+        if (cmd === "IF") {
+          items.push(...makeItems(["THEN"], vscode.CompletionItemKind.Keyword));
+        }
+        return items;
+      }
+      // After AND/OR, suggest condition starters
+      if (last === "AND" || last === "OR") {
+        return makeItems(["NOT", "ISSET"], vscode.CompletionItemKind.Keyword);
+      }
+      // After NOT, suggest ISSET or nothing (user types variable)
+      if (last === "NOT") {
+        return makeItems(["ISSET"], vscode.CompletionItemKind.Keyword);
+      }
+    }
+
     // Single token on line — could be start of a command
     if (tokens.length === 1) {
       // Filter commands that start with current text
